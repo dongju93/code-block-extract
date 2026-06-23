@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Code Block Extractor Options</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="options-shell">
+      <header>
+        <h1>Code Block Extractor</h1>
+      </header>
+
+      <form id="optionsForm" class="options-form">
+        <label class="field">
+          <span>Panel position</span>
+          <select id="panelPosition">
+            <option value="right">Right</option>
+            <option value="left">Left</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Default open mode</span>
+          <select id="defaultOpen">
+            <option value="manual">Manual</option>
+            <option value="auto">Auto</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Default language filter</span>
+          <select id="defaultLanguage">
+            <option value="all">All</option>
+            <option value="shell">shell</option>
+            <option value="json">json</option>
+            <option value="yaml">yaml</option>
+            <option value="js">js</option>
+            <option value="ts">ts</option>
+            <option value="python">python</option>
+            <option value="dockerfile">dockerfile</option>
+            <option value="text">text</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Default copy mode</span>
+          <select id="copyMode">
+            <option value="raw">Original</option>
+            <option value="clean">Cleaned</option>
+          </select>
+        </label>
+
+        <label class="toggle">
+          <input id="defaultCommandOnly" type="checkbox">
+          <span>Commands only by default</span>
+        </label>
+
+        <label class="field">
+          <span>Excluded sites</span>
+          <textarea id="excludedSites" rows="8" spellcheck="false" placeholder="example.com&#10;docs.example.com"></textarea>
+        </label>
+
+        <div class="actions">
+          <button type="submit">Save</button>
+          <button id="resetOptions" type="button">Reset</button>
+        </div>
+
+        <p id="status" class="status" aria-live="polite"></p>
+      </form>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

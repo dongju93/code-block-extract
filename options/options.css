@@ -1,0 +1,124 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f7f8fb;
+  --panel: #ffffff;
+  --text: #1b1f2a;
+  --muted: #657084;
+  --line: #d9deea;
+  --accent: #0f766e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101418;
+    --panel: #171d24;
+    --text: #eef2f7;
+    --muted: #a7b0bf;
+    --line: #2a3441;
+    --accent: #2dd4bf;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font:
+    14px / 1.5 system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+button,
+select,
+textarea {
+  font: inherit;
+}
+
+.options-shell {
+  inline-size: min(720px, calc(100% - 32px));
+  margin: 32px auto;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.options-form {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field span,
+.toggle span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+select,
+textarea {
+  inline-size: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--panel);
+}
+
+select {
+  min-block-size: 38px;
+  padding: 7px 9px;
+}
+
+textarea {
+  min-block-size: 150px;
+  padding: 9px;
+  resize: vertical;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  min-block-size: 36px;
+  padding-inline: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--panel);
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  border-color: var(--accent);
+}
+
+.status {
+  min-block-size: 20px;
+  margin: 0;
+  color: var(--muted);
+}

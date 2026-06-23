@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Code Blocks</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>Code Blocks</h1>
+        <p id="summary">0 blocks</p>
+      </div>
+      <div class="header-actions">
+        <button id="openOptions" class="icon-button" type="button" title="Options" aria-label="Options">⚙</button>
+        <button id="closePanel" class="icon-button" type="button" title="Close panel" aria-label="Close panel">×</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="controls" aria-label="Filters">
+        <label class="field">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="install, config, docker">
+        </label>
+
+        <div class="control-grid">
+          <label class="field">
+            <span>Language</span>
+            <select id="languageFilter">
+              <option value="all">All</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Copy</span>
+            <select id="copyMode">
+              <option value="raw">Original</option>
+              <option value="clean">Cleaned</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="toolbar">
+          <label class="toggle">
+            <input id="commandOnly" type="checkbox">
+            <span>Commands only</span>
+          </label>
+          <button id="copyAll" class="secondary-button" type="button">Copy all</button>
+        </div>
+        <div id="panelStatus" class="status" aria-live="polite"></div>
+      </section>
+
+      <section id="emptyState" class="empty-state" hidden>
+        No code blocks found on this page.
+      </section>
+
+      <section id="blocksList" class="blocks-list" aria-label="Code block results"></section>
+    </main>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Code Block Extractor",
+  "description": "Collect code blocks from the current webpage in a searchable side panel.",
+  "version": "0.1.0",
+  "action": {
+    "default_title": "Open Code Block Extractor"
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "permissions": ["sidePanel", "storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "options_page": "options/options.html",
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
